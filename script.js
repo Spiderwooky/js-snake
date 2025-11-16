@@ -21,8 +21,10 @@ let isPaused = false;
 // Fonction pour dessiner le serpent
 function drawSnake() {
     ctx.fillStyle = '#4CAF50';
+    ctx.strokeStyle = '#2E7D32';
     snake.forEach(segment => {
         ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize, gridSize);
+        ctx.strokeRect(segment.x * gridSize, segment.y * gridSize, gridSize, gridSize);
     });
 }
 
