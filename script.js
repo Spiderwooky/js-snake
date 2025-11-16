@@ -16,6 +16,7 @@ let food = {
 };
 let velocityX = 0;
 let velocityY = 0;
+let isPaused = false;
 
 // Fonction pour dessiner le serpent
 function drawSnake() {
@@ -90,9 +91,11 @@ function draw() {
 
 // Boucle de jeu
 function gameLoop() {
-    update();
-    draw();
-    setTimeout(gameLoop, 100);
+    if (!isPaused) {
+        update();
+        draw();
+        setTimeout(gameLoop, 100);
+    }
 }
 
 // Écouteurs d'événements pour les touches
@@ -121,6 +124,13 @@ document.addEventListener('keydown', (e) => {
                 velocityX = 1;
                 velocityY = 0;
             }
+            break;
+        case ' ':
+            // Espace pour mettre en pause/reprendre le jeu
+            if (isPaused) {
+                gameLoop();
+            }
+            isPaused = !isPaused;
             break;
     }
 });
