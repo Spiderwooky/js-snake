@@ -48,6 +48,37 @@ function update() {
     } else {
         snake.pop();
     }
+    
+    // Vérifier les collisions avec les bords
+    if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+        gameOver();
+    }
+    
+    // Vérifier les collisions avec le corps du serpent
+    for (let i = 1; i < snake.length; i++) {
+        if (head.x === snake[i].x && head.y === snake[i].y) {
+            gameOver();
+        }
+    }
+}
+
+// Fonction pour gérer la fin du jeu
+function gameOver() {
+    alert('Game Over! Score: ' + score);
+    resetGame();
+}
+
+// Fonction pour réinitialiser le jeu
+function resetGame() {
+    score = 0;
+    scoreElement.textContent = score;
+    snake = [{x: 10, y: 10}];
+    velocityX = 0;
+    velocityY = 0;
+    food = {
+        x: Math.floor(Math.random() * tileCount),
+        y: Math.floor(Math.random() * tileCount)
+    };
 }
 
 // Fonction pour dessiner le jeu
