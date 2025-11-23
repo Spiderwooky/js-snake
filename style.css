@@ -11,6 +11,53 @@ body {
 
 .game-container {
     text-align: center;
+    position: relative;
+}
+
+#startScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 10;
+    text-align: center;
+}
+
+#gameLogo {
+    width: 200px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+#startButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+#startButton:hover {
+    background-color: #45a049;
+}
+
+.high-scores {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.high-scores h2 {
+    margin-bottom: 10px;
+}
+
+.high-scores ol {
+    padding-left: 20px;
 }
 
 canvas {

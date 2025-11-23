@@ -2,11 +2,20 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const scoreElement = document.getElementById('score');
+const startScreen = document.getElementById('startScreen');
+const startButton = document.getElementById('startButton');
+const highScores = [0, 0, 0];
+const scoreElements = [
+    document.getElementById('score1'),
+    document.getElementById('score2'),
+    document.getElementById('score3')
+];
 
 const gridSize = 20;
 const tileCount = canvas.width / gridSize;
 
 let score = 0;
+let gameActive = false;
 let snake = [
     {x: 10, y: 10}
 ];
@@ -67,8 +76,33 @@ function update() {
 
 // Fonction pour gérer la fin du jeu
 function gameOver() {
+    updateHighScores(score);
     alert('Game Over! Score: ' + score);
     resetGame();
+    showStartScreen();
+}
+
+// Fonction pour mettre à jour les meilleurs scores
+function updateHighScores(newScore) {
+    highScores.push(newScore);
+    highScores.sort((a, b) => b - a);
+    highScores.splice(3);
+    
+    scoreElements.forEach((element, index) => {
+        element.textContent = highScores[index] || 0;
+    });
+}
+
+// Fonction pour afficher l'écran de démarrage
+function showStartScreen() {
+    startScreen.style.display = 'block';
+    gameActive = false;
+}
+
+// Fonction pour cacher l'écran de démarrage
+function hideStartScreen() {
+    startScreen.style.display = 'none';
+    gameActive = true;
 }
 
 // Fonction pour réinitialiser le jeu
@@ -93,7 +127,7 @@ function draw() {
 
 // Boucle de jeu
 function gameLoop() {
-    if (!isPaused) {
+    if (gameActive && !isPaused) {
         update();
         draw();
         setTimeout(gameLoop, 100);
@@ -102,6 +136,8 @@ function gameLoop() {
 
 // Écouteurs d'événements pour les touches
 document.addEventListener('keydown', (e) => {
+    if (!gameActive) return;
+    
     switch(e.key) {
         case 'ArrowUp':
             if (velocityY !== 1) {
@@ -137,5 +173,11 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+// Écouteur pour le bouton de démarrage
+startButton.addEventListener('click', () => {
+    hideStartScreen();
+    gameLoop();
+});
+
 // Démarrer le jeu
-gameLoop();
+showStartScreen();

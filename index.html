@@ -7,8 +7,19 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="game-container">
-        <h1>Jeu du Serpent</h1>
+    <div class="game-container" id="gameContainer">
+        <div id="startScreen">
+            <img src="snake-logo.png" alt="Jeu du Serpent" id="gameLogo">
+            <button id="startButton">Commencer</button>
+            <div class="high-scores">
+                <h2>Meilleurs Scores</h2>
+                <ol id="highScoresList">
+                    <li><span id="score1">0</span></li>
+                    <li><span id="score2">0</span></li>
+                    <li><span id="score3">0</span></li>
+                </ol>
+            </div>
+        </div>
         <canvas id="gameCanvas" width="400" height="400"></canvas>
         <div class="score">Score: <span id="score">0</span></div>
     </div>
