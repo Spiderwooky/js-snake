@@ -4,7 +4,8 @@ const ctx = canvas.getContext('2d');
 const scoreElement = document.getElementById('score');
 const startScreen = document.getElementById('startScreen');
 const startButton = document.getElementById('startButton');
-const highScores = [0, 0, 0];
+const gameElements = document.getElementById('gameElements');
+let highScores = JSON.parse(localStorage.getItem('snakeHighScores')) || [0, 0, 0];
 const scoreElements = [
     document.getElementById('score1'),
     document.getElementById('score2'),
@@ -91,17 +92,22 @@ function updateHighScores(newScore) {
     scoreElements.forEach((element, index) => {
         element.textContent = highScores[index] || 0;
     });
+    
+    // Sauvegarder dans le localStorage
+    localStorage.setItem('snakeHighScores', JSON.stringify(highScores));
 }
 
 // Fonction pour afficher l'écran de démarrage
 function showStartScreen() {
     startScreen.style.display = 'block';
+    gameElements.classList.remove('visible');
     gameActive = false;
 }
 
 // Fonction pour cacher l'écran de démarrage
 function hideStartScreen() {
     startScreen.style.display = 'none';
+    gameElements.classList.add('visible');
     gameActive = true;
 }
 
@@ -116,6 +122,7 @@ function resetGame() {
         x: Math.floor(Math.random() * tileCount),
         y: Math.floor(Math.random() * tileCount)
     };
+    isPaused = false;
 }
 
 // Fonction pour dessiner le jeu
@@ -177,6 +184,11 @@ document.addEventListener('keydown', (e) => {
 startButton.addEventListener('click', () => {
     hideStartScreen();
     gameLoop();
+});
+
+// Charger les meilleurs scores au démarrage
+scoreElements.forEach((element, index) => {
+    element.textContent = highScores[index] || 0;
 });
 
 // Démarrer le jeu

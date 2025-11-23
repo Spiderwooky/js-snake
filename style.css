@@ -26,6 +26,14 @@ body {
     text-align: center;
 }
 
+#gameElements {
+    display: none;
+}
+
+#gameElements.visible {
+    display: block;
+}
+
 #gameLogo {
     width: 200px;
     height: auto;
